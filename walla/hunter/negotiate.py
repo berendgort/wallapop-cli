@@ -114,7 +114,7 @@ def _copy(greeting: str, specific: str, offer: float, ships: bool) -> tuple[str,
     eur = _fmt_eur(offer)
     if ships:
         opening = f"{greeting} me interesa tu {specific}, sigue disponible?"
-        offer_line = f"te iria bien {eur}€ con envío?"
+        offer_line = f"te iria bien {eur}€ con envio?"
         return opening, offer_line, "Envío Wallapop, pago claro, trato respetuoso."
     opening = (
         f"{greeting} me interesa tu {specific}, sigue disponible? "

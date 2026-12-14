@@ -143,8 +143,13 @@ def build_server() -> Any:
         )
 
     @mcp.tool()
-    def say(conversation_id: str, text: str, confirm: bool = False) -> dict[str, Any]:
-        return _wrap(lambda: send_message(conversation_id, text, confirm=confirm))
+    def say(
+        conversation_id: str, text: str, confirm: bool = False, verbatim: bool = False
+    ) -> dict[str, Any]:
+        """Send chat, phone style (keyboard characters, no letter phrases) unless verbatim."""
+        return _wrap(
+            lambda: send_message(conversation_id, text, confirm=confirm, verbatim=verbatim)
+        )
 
     @mcp.tool()
     def offer(item_id: str, eur: float, confirm: bool = False) -> dict[str, Any]:

@@ -121,9 +121,8 @@ def register(app: typer.Typer) -> None:
     ) -> None:
         """Send chat text, phone style (one line, no ¡¿, lowercase start). Opens the chat first
         when given an item id."""
-        msg = text if verbatim else human(text)
-
         def _run() -> dict[str, Any]:
+            msg = text if verbatim else human(text)
             if not yes:
                 return {
                     "needs_confirm": True,
@@ -131,7 +130,7 @@ def register(app: typer.Typer) -> None:
                     "text": msg,
                     "hint": "Re-run with --yes to send",
                 }
-            return send_message(target, msg, confirm=True)
+            return send_message(target, msg, confirm=True, verbatim=True)
 
         run_cmd(_run, as_json=json)
 

@@ -108,7 +108,7 @@ def test_shipping_draft_asks_envio_not_pickup() -> None:
         profile,
     )
     blob = f"{brief.opening}\n{brief.offer_line}".lower()
-    assert "envío" in blob
+    assert "envio" in blob
     assert "pasar hoy" not in blob
     assert "recojo" not in blob
 

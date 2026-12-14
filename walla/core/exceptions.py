@@ -13,6 +13,7 @@ __all__ = (
     "WallaNotFoundError",
     "WallaParseError",
     "WallaRateLimitError",
+    "WallaToneError",
     "WallaUnsupportedError",
 )
 
@@ -57,6 +58,10 @@ class WallaNotFoundError(WallaError):
 
 class WallaUnsupportedError(WallaError):
     """Wire shape not captured yet."""
+
+
+class WallaToneError(WallaError):
+    """Outgoing chat reads as a letter or as generated text."""
 
 
 class WallaAmbiguousError(WallaError):

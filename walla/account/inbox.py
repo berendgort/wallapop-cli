@@ -117,11 +117,18 @@ def send_message(
     text: str,
     *,
     confirm: bool = False,
+    verbatim: bool = False,
     client: HttpClient | None = None,
 ) -> dict[str, Any]:
-    """Send chat text. ``target`` is an item id or conversation hash."""
+    """Send chat text. ``target`` is an item id or conversation hash.
+
+    Text goes through :func:`walla.core.tone.human` unless ``verbatim``.
+    """
     if not confirm:
         raise ValueError("send requires confirm=True / --yes")
+    from walla.core.tone import human
+
+    text = text if verbatim else human(text)
     from walla.account.chat import publish_text, resolve_conversation
 
     http = client or _auth_client()

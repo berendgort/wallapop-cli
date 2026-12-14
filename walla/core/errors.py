@@ -14,6 +14,7 @@ from walla.core.exceptions import (
     WallaNotFoundError,
     WallaParseError,
     WallaRateLimitError,
+    WallaToneError,
     WallaUnsupportedError,
 )
 
@@ -54,6 +55,8 @@ def classify_error(exc: BaseException) -> ErrorClassification:
             pass
     if isinstance(exc, WallaAmbiguousError):
         return ErrorClassification("ambiguous", retryable=False)
+    if isinstance(exc, WallaToneError):
+        return ErrorClassification("tone", retryable=False)
     if isinstance(exc, WallaAuthError):
         return ErrorClassification("auth", retryable=False)
     if isinstance(exc, WallaUnsupportedError):

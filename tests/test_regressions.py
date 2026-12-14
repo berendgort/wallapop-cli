@@ -88,7 +88,7 @@ def test_shipping_draft_never_says_paso_hoy() -> None:
     profile = Profile(lat=41.39, lon=2.17, km=30, pickup_km=30, budget=850)
     brief = draft_negotiation(_listing(), profile)
     blob = f"{brief.opening}\n{brief.offer_line}".lower()
-    assert "envío" in blob
+    assert "envio" in blob
     assert "pasar hoy" not in blob
     assert "recojo" not in blob
 

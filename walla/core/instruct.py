@@ -109,13 +109,19 @@ def instruct_recipe() -> dict[str, Any]:
         "tone": [
             "Write like a person on their phone, not a letter: 1-2 short lines, "
             "under 200 characters (first contact max 300).",
-            "Lowercase start is fine, no ¡, ¿ optional, no closing period, 250€.",
+            "Lowercase start is fine, no ¡ or ¿, no closing period, 250€.",
             "One ask per message. Restate their number, offer yours as a question "
             "they can counter: 'te iria bien 270€?'",
             "Start with the thing they sell, not with us. No 'Gracias de antemano', "
             "no letter openings, no lists, no emoji pile.",
             "Chat carries no images: ask for battery health as a number, never a screenshot.",
-            "walla say applies this style; --verbatim sends text as typed.",
+            "Keyboard characters only: no accents (envio, quizas), no curly quotes, "
+            "no em dash, no semicolon. ñ and € stay.",
+            "No letter phrases (estimado, gracias de antemano, quedo a la espera, "
+            "un cordial saludo) and no 'X, not Y' sentences: a send with one fails "
+            "with error_type tone.",
+            "Every send (say, desk, pursue, MCP say) applies this style. "
+            "--verbatim sends text as typed.",
         ],
         "present": {
             "channel": "wallapop.es",
